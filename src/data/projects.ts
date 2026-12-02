@@ -83,6 +83,81 @@ export const categoryOrder: Category[] = ['college', 'lab', 'personal', 'researc
 export const projects: Project[] = [
   // ── College ───────────────────────────────────────────────
   {
+    slug: 'emgfp-gene-swap',
+    title: 'Swapping GFP for emGFP: Cloning a Brighter Fluorescent Protein',
+    short: 'emGFP Cloning',
+    tags: ['Cell Biology', 'Biomedical'],
+    category: 'college',
+    dates: 'Fall 2026',
+    summary:
+      'A semester-long cloning project: cut the GFP gene out of a plasmid, replace it with the brighter emGFP gene, grow the engineered bacteria, and purify the protein they make. The final protein came out at the expected 31 kDa and 272 µg/mL.',
+    description: [
+      'Green fluorescent protein, first isolated from the jellyfish Aequorea victoria, is the marker biologists reach for when they want to see where a gene or protein ends up in a living cell. Engineered versions improve on the original, and emerald GFP (emGFP) is brighter and more photostable than the common enhanced variant. The question driving this semester-long project in BME 32001, Purdue\'s Biomolecules and Biomaterials Laboratory, was whether our three-person team could swap the ordinary GFP gene in a pRSET plasmid for the emGFP gene, get bacteria to express it, and then pull that protein back out pure enough to measure.',
+      'Each week\'s lab built on the last, so a mistake early on would have followed us to the end. We started by isolating pRSET plasmid DNA carrying the original GFP gene from DH5-alpha E. coli with a miniprep kit. The NanoDrop read 233.7 ng/µL at absorbance ratios of 1.88 (260/280) and 2.10 (260/230), both inside the accepted windows, so the sample was clean enough to cut. Restriction enzymes XbaI and HindIII then cut the plasmid at two specific sites, releasing the GFP sequence and leaving the 2.9 kb pRSET backbone we wanted to keep.',
+      'Gel electrophoresis separated the two pieces by size, and the gel told us exactly what had happened. The double-digest lane showed the pRSET backbone as a dark band at 2.9 kb with the released GFP sequence as a faint band at 0.7 kb below it, which meant the cut had worked. The lane with XbaI alone, though, came out uncut, so that enzyme most likely never made it into the tube. A faint band above the backbone showed a little plasmid had escaped cutting too, probably because we had added 12 µL of DNA to the positive control instead of the called-for 10 µL. The backbone band was still clean, so we cut it out of the gel and kept going.',
+      'Meanwhile PCR amplified the emGFP gene from a separate DNA sample, with a negative control containing water in place of template to catch contamination. T4 DNA ligase joined the amplified emGFP insert to the recovered pRSET backbone, and we transformed the new plasmid into BL21(DE3) E. coli with a 30-second heat shock at 42 °C and plated the cells on ampicillin agar, which only lets cells carrying the plasmid survive. The result was clean: 96 colonies on the plate that received the insert and zero on the negative control, a transformation efficiency of 2.8 × 10⁴ cfu/µg and good evidence that nothing had contaminated the negative sample.',
+      'The last step was getting the protein back. The engineered emGFP carries a tag of six histidines, which sticks to nickel ions in a purification column while everything else washes past. We lysed the cells, ran the lysate through the column, and eluted the protein. SDS-PAGE put the purified sample in a single clear band between the 25 and 37 kDa markers, about 31 kDa, matching the calculated weight of emGFP plus its tag. The lanes read like a record of the purification itself: the cell lysate was a ladder of dozens of bands, the flowthrough and first wash still carried plenty, the second wash was empty, and the elution held one band.',
+      'The surprise came in the final measurement. A BCA assay estimates protein concentration from a color change, and our undiluted sample came out the wrong color. The cause was not the green protein but the elution buffer: it contains 250 mM imidazole to knock the protein off the nickel, and the assay tolerates only 50 mM. A 10% dilution brought the imidazole under that ceiling, and against a nine-point albumin standard curve the diluted sample gave 27.2 µg/mL, so 272 µg/mL in the original pellet. A second, smaller lesson came from pipetting: we loaded the plate one row at a time, and duplicate wells that should have been identical sat visibly different in color because of the delay. A multichannel pipette would have started them together.',
+      'An earlier version of the protocol paired EcoRI with HindIII, which turned out not to work because the two cut overlapping regions of the sequence; XbaI replaced it. If I ran this again, I would verify the insert by sequencing rather than inferring it from band sizes, and measure the purified protein\'s fluorescence directly to confirm that what came off the column still works as a marker and not just as a band on a gel.',
+    ],
+    facts: [
+      { label: 'Course', value: 'BME 32001, Biomolecules and Biomaterials Laboratory, Purdue University' },
+      { label: 'Instructor', value: 'Dr. Michael Linnes' },
+      { label: 'Team', value: 'Three-person team' },
+      { label: 'My role', value: 'Directed pipetting and dilution calculations in lab, built the process flowchart, organized the lab notebook and report, wrote methods and conclusions' },
+      { label: 'Techniques', value: 'Plasmid miniprep, UV spectrophotometry, restriction digestion, gel electrophoresis, PCR, ligation, bacterial transformation, affinity chromatography, SDS-PAGE, BCA assay' },
+      { label: 'Results', value: 'Plasmid at 233.7 ng/µL; transformation efficiency 2.8 × 10⁴ cfu/µg; emGFP at about 31 kDa and 272 µg/mL' },
+    ],
+    pipeline: {
+      title: 'From plasmid to purified protein',
+      steps: [
+        { label: 'Isolate plasmid', detail: 'Miniprep from DH5-alpha E. coli' },
+        { label: 'Cut out GFP', detail: 'XbaI and HindIII digest' },
+        { label: 'Separate and recover', detail: 'Gel electrophoresis, excise 2.9 kb band' },
+        { label: 'Amplify emGFP', detail: 'PCR, 30 cycles' },
+        { label: 'Ligate', detail: 'T4 ligase joins insert and backbone' },
+        { label: 'Transform', detail: 'Heat shock into BL21(DE3), plate on ampicillin' },
+        { label: 'Purify', detail: 'Lyse cells, His-tag column' },
+        { label: 'Measure', detail: 'SDS-PAGE for size, BCA for concentration' },
+      ],
+    },
+    images: [
+      {
+        src: '/projects/emgfp-cloning/agarose-gel.webp',
+        width: 890,
+        height: 500,
+        alt: 'Agarose gel scan showing DNA bands in five sample lanes beside a molecular weight ladder',
+        caption:
+          'The agarose gel after digestion. In the double-digest lane (third from left) the dark band is the 2.9 kb pRSET backbone we kept, with the released 0.7 kb GFP sequence faint below it. The ladder in the center lane gives the sizes.',
+        wide: true,
+      },
+      {
+        src: '/projects/emgfp-cloning/transformation-plates.webp',
+        width: 1000,
+        height: 1673,
+        alt: 'Two ampicillin agar plates, the upper one clear and the lower one dotted with small colonies',
+        caption:
+          'Transformation result after 24 hours. The negative control (top) grew nothing, while the plate given the emGFP insert (bottom) grew 96 colonies, an efficiency of 2.8 × 10⁴ cfu/µg.',
+      },
+      {
+        src: '/projects/emgfp-cloning/sds-page.webp',
+        width: 808,
+        height: 532,
+        alt: 'Stained SDS-PAGE gel with a protein ladder beside lanes containing many bands and one lane with a single band',
+        caption:
+          'SDS-PAGE of each purification stage. The ladder is at left; the single band in the elution lane sits between the 25 and 37 kDa markers, about the 31 kDa expected for emGFP with its tag. The crowded lanes are the cell lysate and early washes.',
+      },
+      {
+        src: '/projects/emgfp-cloning/bca-standard-curve.webp',
+        width: 1161,
+        height: 689,
+        alt: 'Scatter plot of absorbance against albumin concentration with a fitted quadratic curve',
+        caption:
+          'The BCA standard curve built from nine albumin standards (R² = 0.999). Reading the diluted sample against this fit gave 27.2 µg/mL, or 272 µg/mL before dilution.',
+      },
+    ],
+  },
+  {
     slug: 'arduino-matlab-ecg',
     title: 'Functioning ECG with an Arduino-MATLAB System',
     short: 'ECG System',
