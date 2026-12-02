@@ -29,11 +29,13 @@ export type Project = {
   // `wide: true` spans the full gallery width. Add `video` (an .mp4 path) to show
   // a silent looping clip, or `model` (a .glb path) for an interactive 3D viewer;
   // either way `src` is the poster image shown first. `ratio` sets a viewer's shape.
+  // `tall: true` lets a portrait figure span two rows so the next two stack beside it.
   images?: {
     src: string;
     alt: string;
     caption?: string;
     wide?: boolean;
+    tall?: boolean;
     width?: number;
     height?: number;
     video?: string;
@@ -135,6 +137,7 @@ export const projects: Project[] = [
         src: '/projects/emgfp-cloning/transformation-plates.webp',
         width: 1000,
         height: 1673,
+        tall: true,
         alt: 'Two ampicillin agar plates, the upper one clear and the lower one dotted with small colonies',
         caption:
           'Transformation result after 24 hours. The negative control (top) grew nothing, while the plate given the emGFP insert (bottom) grew 96 colonies, an efficiency of 2.8 × 10⁴ cfu/µg.',
