@@ -104,7 +104,7 @@ const category = categories[project.category];
             <h2 class="block-title">Figures</h2>
             <div class="gallery">
               {project.images.map((img, i) => (
-                <figure class:list={['gallery__item', { 'gallery__item--wide': img.wide }]}>
+                <figure class:list={['gallery__item', { 'gallery__item--wide': img.wide, 'gallery__item--tall': img.tall }]}>
                   {img.model ? (
                     <ModelViewer src={img.model} poster={img.src} alt={img.alt} ratio={img.ratio} />
                   ) : img.video ? (
@@ -343,6 +343,13 @@ const category = categories[project.category];
   .gallery__item--wide {
     grid-column: 1 / -1;
   }
+  .gallery__item--tall {
+    grid-row: span 2;
+  }
+  /* The second figure stacked beside a tall one ends flush with it */
+  .gallery__item--tall + .gallery__item + .gallery__item {
+    align-self: end;
+  }
   .gallery__open {
     display: block;
     width: 100%;
@@ -457,6 +464,12 @@ const category = categories[project.category];
     }
     .gallery {
       grid-template-columns: 1fr;
+    }
+    .gallery__item--tall {
+      grid-row: auto;
+    }
+    .gallery__item--tall + .gallery__item + .gallery__item {
+      align-self: auto;
     }
     .pipeline__steps {
       grid-template-columns: 1fr;
