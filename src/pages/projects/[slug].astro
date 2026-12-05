@@ -31,6 +31,7 @@ const category = categories[project.category];
 
       <p class="project__kicker">{category.name} · {project.dates}</p>
       <h1 class="project__title">{project.title}</h1>
+      {project.subtitle && <p class="project__subtitle">{project.subtitle}</p>}
 
       <div class="project__grid">
         <dl class="facts">
@@ -188,6 +189,13 @@ const category = categories[project.category];
     font-size: var(--step-3);
     font-weight: 800;
     max-width: 24ch;
+  }
+  .project__subtitle {
+    font-size: var(--step-0);
+    font-weight: 400;
+    color: var(--muted);
+    max-width: 48ch;
+    margin-top: 10px;
   }
   .project__grid {
     display: grid;

@@ -15,6 +15,7 @@ export type Category = 'college' | 'lab' | 'personal' | 'research';
 export type Project = {
   slug: string;
   title: string;
+  subtitle?: string; // optional second line under the title on the project page
   short: string; // short label used in the project web
   tags: string[]; // skills/themes; projects sharing a tag are linked in the web
   category: Category;
@@ -86,7 +87,8 @@ export const projects: Project[] = [
   // ── College ───────────────────────────────────────────────
   {
     slug: 'filament-cytotoxicity',
-    title: 'Is 3D-Printed PLA+ Safe for Cells? An ISO Cytotoxicity Test',
+    title: 'PLA+ Cytotoxicity Experiment',
+    subtitle: 'Is 3D-Printed PLA+ Safe for Cells? — ISO Cytotoxicity Test',
     short: 'Filament Cytotoxicity',
     tags: ['Cell Biology', 'Biomedical', '3D Printing'],
     category: 'college',
