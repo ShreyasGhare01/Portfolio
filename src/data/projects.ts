@@ -85,6 +85,92 @@ export const categoryOrder: Category[] = ['college', 'lab', 'personal', 'researc
 export const projects: Project[] = [
   // ── College ───────────────────────────────────────────────
   {
+    slug: 'filament-cytotoxicity',
+    title: 'Is 3D-Printed PLA+ Safe for Cells? An ISO Cytotoxicity Test',
+    short: 'Filament Cytotoxicity',
+    tags: ['Cell Biology', 'Biomedical', '3D Printing'],
+    category: 'college',
+    dates: 'Fall 2026',
+    summary:
+      'A three-week cell culture and cytotoxicity project asking whether PLA+ printer filament harms living cells. Cells grown in PLA+ extract held 88% viability against the ISO 70% cutoff, but a failed positive control made the result preliminary.',
+    description: [
+      'Plastic that is safe to hold is not necessarily safe inside the body. Before any 3D-printed part could be considered for an implant or a device that touches tissue, something has to rule out the possibility that it leaches anything harmful into the cells around it. The standard first test is an in vitro cytotoxicity assay, which is faster and far cheaper than an animal study. For the design project in BME 32001, Purdue\'s Biomolecules and Biomaterials Laboratory, our three-person team ran one on PLA+, the toughened polylactic acid sold as ordinary 3D-printer filament. We expected it to fail. Plain PLA is generally biocompatible, but PLA+ has no standard formula, and the additives that give it better mechanical properties are exactly the kind of thing that could leach out.',
+      'The first two weeks were about keeping cells alive, which turned out to be the harder half. We maintained a T-25 flask of NIH 3T3 mouse embryonic fibroblasts, a standard adherent cell line, checking them under a microscope each day and recording morphology, confluency and the color of the medium. Those three observations decide the day\'s work: feed the cells, split them, or leave them alone. We changed the medium when the cells were under 80% confluent and split them when they were over it, rinsing with PBS, detaching with trypsin, spinning the cells into a pellet at 200 × g, counting them on a hemocytometer, and reseeding at 500,000 cells.',
+      'The culture itself produced the first real surprise. NIH 3T3 fibroblasts normally double in 20 to 26 hours. Our first measured split gave a doubling time of 166 hours, almost seven days, which is not a living culture growing slowly so much as a culture barely hanging on. By the final split we were at 39 hours, much closer to normal but still slow. The likely cause was us: cells left behind on the flask during trypsinization, or lost in the pellet during centrifugation, make the count at the end look far smaller than the cells actually managed to grow. Learning to get all the cells off the plastic turned out to be the real skill of those two weeks.',
+      'For the test itself we followed ISO 10993-5 and 10993-12, the standards that govern cytotoxicity testing of medical devices. Rather than putting cells directly on plastic, the extract method soaks the material in culture medium and then feeds that conditioned medium to the cells, so anything that leaches out reaches them. We cut five 1 cm lengths of 1.75 mm filament into 1 mL of medium, giving 3 cm² of surface per mL, and incubated it. Polyethylene went in as the negative control, since it is known to be inert, and latex as the positive control, since its leachables reliably kill cells. On a 96-well plate we seeded 10,000 cells per well and laid out blanks, both controls, and the PLA+ extract at 100%, 75%, 50% and 25%, with a ring of PBS-filled wells around the edge to catch evaporation effects. Three wells per group went into the analysis, with a fourth row kept as a spare.',
+      'After a day of exposure, we graded every well by eye against the ISO 0-to-4 scale, two of us scoring independently and without conferring. We then ran an MTT assay, which stains living cells purple in proportion to how metabolically active they are and turns the result into a number a plate reader can measure at 570 nm.',
+      'The purple told the story before the numbers did. Every PLA+ column came out as purple as the untreated blanks, while the latex column sat clear. Quantitatively, the undiluted PLA+ extract held 88.2% of the blank\'s viability, and the diluted extracts came in at 87.5%, 91.2% and 105.4%, all comfortably above the 70% line that ISO draws between cytotoxic and not. Latex collapsed to 1.8%. A one-way ANOVA found real differences among the groups, F(6, 17) = 9.09, p = 0.00015, and Tukey\'s test placed all of them on latex: no PLA+ concentration differed from the blank (p ≥ 0.987), from polyethylene, or from the others. Our hypothesis was wrong, and the filament came out looking benign.',
+      'The experiment passed eight of the nine ISO checks, and the one it failed is the reason we are calling this preliminary rather than a pass. The latex positive control was supposed to grade above 2 on the visual scale and graded only 1 to 2. The cells in those wells had rounded up and started to detach but had not yet lysed when we scored them, because the extract had been on the cells for 19 hours 51 minutes instead of the required 24 ± 2. By the time the MTT step ran, which itself went about three hours instead of two, those cells had finished dying, which is why the numbers show a convincing 1.8% while the grading does not. A positive control that does not visibly behave as a positive control undercuts the whole plate: it means the assay was not demonstrably able to detect toxicity at the moment we looked. The 100% extract also fell short of statistical significance against the 70% baseline, t(2) = 1.40, p = 0.148, because its three wells scattered across 111.7%, 85.9% and 66.9%; the dilutions, prepared in the wells themselves for lack of a sterile container, were a plausible source of that spread.',
+      'Repeating it would mean holding the full 24-hour exposure, mixing dilutions in sterile tubes, and running more than three wells per group. Testing TPU and other filaments alongside PLA+ would also make the result more useful, since the question a designer actually asks is not whether one plastic is safe but which of the available ones is safest.',
+    ],
+    facts: [
+      { label: 'Course', value: 'BME 32001, Biomolecules and Biomaterials Laboratory, Purdue University' },
+      { label: 'Instructor', value: 'Dr. Michael Linnes' },
+      { label: 'Team', value: 'Three-person team' },
+      { label: 'My role', value: 'Set up and directed the report, wrote the results, discussion and conclusions, ran the statistical analysis' },
+      { label: 'Standards', value: 'ISO 10993-5 (in vitro cytotoxicity) and ISO 10993-12 (sample preparation)' },
+      { label: 'Techniques', value: 'Aseptic cell culture, passaging and counting, extract preparation, 96-well plating, blinded ISO grading, MTT assay, ANOVA with Tukey HSD' },
+      { label: 'Result', value: 'PLA+ extract at 88.2% viability vs the 70% ISO cutoff; latex control at 1.8%; preliminary pending a repeat at full exposure time' },
+    ],
+    pipeline: {
+      title: 'Three weeks, from flask to verdict',
+      steps: [
+        { label: 'Culture', detail: 'Maintain NIH 3T3 fibroblasts in a T-25 flask' },
+        { label: 'Observe daily', detail: 'Morphology, confluency, medium color' },
+        { label: 'Split', detail: 'Trypsinize, count, reseed at 500,000 cells' },
+        { label: 'Extract', detail: 'Soak PLA+ filament at 3 cm²/mL' },
+        { label: 'Seed plate', detail: '10,000 cells per well, controls and four dilutions' },
+        { label: 'Expose', detail: 'Replace medium with extract, incubate' },
+        { label: 'Grade', detail: 'Two blinded scorers on the ISO 0–4 scale' },
+        { label: 'MTT assay', detail: 'Read at 570 nm, compute viability' },
+      ],
+    },
+    images: [
+      {
+        src: '/projects/filament-cytotoxicity/mtt-plate.webp',
+        width: 1500,
+        height: 1057,
+        tall: true,
+        alt: 'A 96-well plate after the MTT assay, with most test wells purple and one column colorless',
+        caption:
+          'The plate after MTT. Purple means living, metabolically active cells. Columns 2 and 3 are the blank and polyethylene controls, columns 5 to 8 the PLA+ dilutions, and all of them are purple. Column 4, the latex positive control, is clear.',
+      },
+      {
+        src: '/projects/filament-cytotoxicity/fibroblasts.webp',
+        width: 1200,
+        height: 900,
+        alt: 'Phase contrast micrograph of spindle-shaped fibroblasts growing as a dense monolayer',
+        caption:
+          'NIH 3T3 fibroblasts during the culture phase, spindle-shaped and nearly confluent. Reaching this state reliably, rather than the test itself, was the hard part of the first two weeks.',
+      },
+      {
+        src: '/projects/filament-cytotoxicity/plate-layout.webp',
+        width: 961,
+        height: 556,
+        alt: 'Diagram of a 96-well plate with colored wells marking blanks, controls and four extract concentrations',
+        caption:
+          'The plate map. Each group occupies one column across rows B to E: blanks (BL), polyethylene (PE), latex (LX), the four PLA+ dilutions, and a medium-only column. Black wells held PBS to guard the edges against evaporation.',
+      },
+      {
+        src: '/projects/filament-cytotoxicity/cell-viability.webp',
+        width: 1700,
+        height: 862,
+        alt: 'Bar chart of cell viability by group with a dotted line marking the 70 percent ISO cutoff',
+        caption:
+          'Viability by group, as a percentage of the blank. The dotted line is the ISO 70% cutoff. Every PLA+ concentration clears it; latex sits at 1.8%. The wide error bars on polyethylene and the 100% extract come from only three wells per group.',
+        wide: true,
+      },
+      {
+        src: '/projects/filament-cytotoxicity/iso-checks.webp',
+        width: 1300,
+        height: 1132,
+        alt: 'Table of nine ISO validity checks with their requirements and outcomes, eight marked pass and one marked fail',
+        caption:
+          'The ISO validity checks. Eight passed. The ninth, requiring the latex control to grade above 2 by eye, failed because the exposure ran four hours short, which is what keeps this result preliminary.',
+      },
+    ],
+  },
+  {
     slug: 'emgfp-gene-swap',
     title: 'Swapping GFP for emGFP: Cloning a Brighter Fluorescent Protein',
     short: 'emGFP Cloning',
